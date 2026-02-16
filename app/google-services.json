@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "282589827866",
+    "project_id": "fixcleanr",
+    "storage_bucket": "fixcleanr.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:282589827866:android:4ea58e668b3bb14c6ed2a3",
+        "android_client_info": {
+          "package_name": "com.kendiuygulamam.fixcleanr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAK2jIROpUvKgG8kej2QtYrGLL6kS8bFGs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

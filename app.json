@@ -4,11 +4,14 @@
     "slug": "FixCleanR",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/1.jpg",
     "scheme": "fixcleanr",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Uygulamanın konumunuzu kullanmasına izin verin."
+      },
       "supportsTablet": true
     },
     "android": {
@@ -16,7 +19,16 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "READ_EXTERNAL_STORAGE"
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyB_JjYa_EM94KN9EGB5fyA8kh2gBDRM-mw"
+        }
+      }
     },
     "web": {
       "bundler": "metro",

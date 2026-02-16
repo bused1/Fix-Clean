@@ -1,75 +1,111 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, ImageBackground } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+const categories = [
+  { name: "Temizlik", image: require("../../assets/images/temizlik.jpg") },
+  { name: "Tamir", image: require("../../assets/images/tamir.png") },
+  { name: "Nakliye", image: require("../../assets/images/nakliye.jpg") },
+  { name: "Boyacı", image: require("../../assets/images/boyaci.jpg") },
+  { name: "Dekorasyon", image: require("../../assets/images/dekorasyon.webp") },
+  { name: "Oto Tamir", image: require("../../assets/images/ototamir.jpg") },
+];
 
-export default function HomeScreen() {
+export default function AnaSayfa() {
+  const navigation = useNavigation();
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ImageBackground
+                  source={require('../../assets/images/arkaplan2.jpg')}
+                  style={styles.background}
+                  resizeMode="cover"
+                >
+    <ScrollView contentContainerStyle={styles.overlay}>
+        <Text style={styles.title}>HOŞGELDİNİZ</Text>
+        <Text style={styles.subtitle}>Almak İstediğiniz Hizmeti Seçiniz</Text>
+
+
+      <View style={styles.grid}>
+        {categories.map((item, index) => (
+          <TouchableOpacity
+            key={index}
+            style={styles.card}
+            onPress={() => navigation.navigate("Ara")}
+            activeOpacity={0.8}
+          >
+            <Image source={item.image} style={styles.image} />
+            <Text style={styles.label}>{item.name}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </ScrollView>
+        </ImageBackground>
+
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    padding: 16,
+    alignItems: "center",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+   background: {
+        flex: 1,
+        justifyContent: 'center',
+      },
+      overlay: {
+        flex: 1,
+        backgroundColor: 'rgba(255, 255, 255, 0.8)',
+        padding: 24,
+        justifyContent: 'center',
+      },
+ title: {
+   fontSize: 24,
+   fontWeight: "bold",
+   fontFamily: "cursive",
+   color: "#444",
+   marginTop: 50,
+   textAlign: "center",
+ },
+ subtitle: {
+   fontSize: 20,
+   fontFamily: "cursive",
+   color: "#666",
+   marginBottom: 30,
+   marginTop:8,
+   textAlign: "center",
+ },
+
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  card: {
+    backgroundColor: "#fff",
+    width: "47%",
+    borderRadius: 12,
+    marginBottom: 16,
+    marginTop:5,
+    elevation: 4,
+    shadowColor: "#000",
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    alignItems: "center",
+    padding: 10,
+  },
+  image: {
+    width: 120,
+    height: 100,
+    resizeMode: "cover",
+    borderRadius: 10,
+  },
+  label: {
+    marginTop: 10,
+    fontSize: 16,
+    fontFamily: "cursive",
+    color: "#E9B3B3",
+    textAlign: "center",
   },
 });
